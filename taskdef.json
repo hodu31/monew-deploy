@@ -1,0 +1,34 @@
+{
+  "family": "monew-task",
+  "networkMode": "bridge",
+  "containerDefinitions": [
+    {
+      "name": "monew-app",
+      "image": "074787506837.dkr.ecr.ap-northeast-2.amazonaws.com/monew:latest",
+      "essential": true,
+      "memory": 500,
+      "cpu": 256,
+      "portMappings": [
+        {
+          "containerPort": 80,
+          "hostPort": 80
+        }
+      ],
+      "mountPoints": [
+        {
+          "sourceVolume": "backup-volume",
+          "containerPath": "/tmp/backup",
+          "readOnly": false
+        }
+      ]
+    }
+  ],
+  "volumes": [
+    {
+      "name": "backup-volume",
+      "host": {
+        "sourcePath": "/mnt/ecs-backups"
+      }
+    }
+  ]
+}
